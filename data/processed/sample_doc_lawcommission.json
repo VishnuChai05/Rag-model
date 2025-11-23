@@ -1,0 +1,18 @@
+{
+  "id": "sample-doc-003",
+  "title": "Law Commission Report — Sentencing Reform (sample)",
+  "type": "report",
+  "jurisdiction": "India",
+  "court_or_source": "Law Commission",
+  "date": "2015-06-01",
+  "citation": "Law Comm. Rep. Sample 2015",
+  "judges_or_authors": ["Law Commission"],
+  "language": "en",
+  "tags": ["criminal law", "sentencing"],
+  "source_url": "https://lawcommissionofindia.nic.in/report/sample-2015",
+  "raw_path": "data/archive/sample_doc_lawcommission.pdf",
+  "checksum": "sample-checksum-003",
+  "extracted_text": "The Law Commission recommended a calibrated sentencing framework that balances deterrence, rehabilitation, and proportionality. The report suggests alternatives to imprisonment for non-violent offenders and emphasizes clearer guidelines for sentencing courts.",
+  "processed_at": "2025-11-23T12:10:00Z",
+  "extraction_notes": "sample synthetic report excerpt"
+}

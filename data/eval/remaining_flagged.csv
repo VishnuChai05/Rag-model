@@ -1,0 +1,30 @@
+id,query,gold_doc,flag,reasons,top_score,retrieved_docs
+q01,"What are the essential elements of a valid contract under the Indian Contract Act, 1872?",sample-doc-001,True,after_rank=8;top_after_score=-8.026,-8.0263,;;;;;;;sample-doc-001;sample-doc-003;sample-doc-002
+q03,When is an agreement voidable for misrepresentation under Indian law?,sample-doc-001,True,after_rank=8;top_after_score=-9.090,-9.0899,;;;;;;;sample-doc-001;sample-doc-002;sample-doc-003
+q04,What is the test for duty of care in negligence (Indian context)?,sample-doc-002,True,after_rank=1;top_after_score=-1.874,-1.8744,sample-doc-002;;;;;;;;sample-doc-001;sample-doc-003
+q05,What mens rea is required to establish culpability for murder?,sample-doc-002,True,after_rank=9;top_after_score=-9.745,-9.7449,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q06,What factors do courts consider for causation in tort claims?,sample-doc-002,True,after_rank=8;top_after_score=-8.083,-8.0834,;;;;;;;sample-doc-002;sample-doc-001;sample-doc-003
+q07,Which provision governs admissibility of oral admissions?,sample-doc-003,True,after_rank=8;top_after_score=-8.924,-8.9241,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q08,How are hearsay statements treated under Indian Evidence Act?,sample-doc-003,True,after_rank=8;top_after_score=-9.208,-9.2085,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q09,What constitutes a valid offer and acceptance?,sample-doc-001,True,after_rank=8;top_after_score=-8.890,-8.8901,;;;;;;;sample-doc-001;sample-doc-002;sample-doc-003
+q10,When will a contract be considered void for illegality?,sample-doc-001,True,after_rank=1;top_after_score=-2.992,-2.9917,sample-doc-001;;;;;;;;sample-doc-003;sample-doc-002
+q11,What remedies does the law provide for anticipatory breach?,sample-doc-001,True,after_rank=1;top_after_score=-8.106,-8.1062,sample-doc-001;sample-doc-003;;;;;;;;sample-doc-002
+q12,What is the significance of foreseeability in establishing negligence?,sample-doc-002,True,after_rank=1;top_after_score=-1.232,-1.2319,sample-doc-002;;;;;;;;sample-doc-001;sample-doc-003
+q13,Under what circumstances will a confession be excluded as involuntary?,sample-doc-002,True,after_rank=9;top_after_score=-8.380,-8.3802,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q14,How do courts assess proximate cause in tort cases?,sample-doc-002,True,after_rank=1;top_after_score=0.307,0.3074,sample-doc-002;;;;;;;;sample-doc-001;sample-doc-003
+q15,What types of documentary evidence require authentication?,sample-doc-003,True,after_rank=8;top_after_score=-9.419,-9.4194,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q16,Which sections address competency of witnesses?,sample-doc-003,True,after_rank=8;top_after_score=-10.015,-10.0147,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q17,When is specific performance an appropriate remedy?,sample-doc-001,True,after_rank=9;top_after_score=-9.570,-9.5697,;;;;;;;sample-doc-003;sample-doc-001;sample-doc-002
+q18,What is the approach to remoteness of damage under contract law?,sample-doc-001,True,after_rank=1;top_after_score=-5.634,-5.6339,sample-doc-001;;;;;;;;sample-doc-002;sample-doc-003
+q19,How is contributory negligence treated in India?,sample-doc-002,True,after_rank=9;top_after_score=-9.091,-9.0912,;;;;;;;sample-doc-001;sample-doc-002;sample-doc-003
+q20,What limitations exist on expert witness testimony?,sample-doc-003,True,after_rank=9;top_after_score=-8.288,-8.2883,;;;;;;;sample-doc-002;sample-doc-003;sample-doc-001
+q21,What is the doctrine of frustration of contract?,sample-doc-001,True,after_rank=1;top_after_score=-6.285,-6.2848,sample-doc-001;;;;;;;;sample-doc-002;sample-doc-003
+q22,How do courts evaluate damages for mental shock?,sample-doc-002,True,after_rank=1;top_after_score=-9.507,-9.5065,sample-doc-002;;;;;;;;sample-doc-003;sample-doc-001
+q23,What role does corroboration play in criminal convictions?,sample-doc-002,True,after_rank=9;top_after_score=-8.021,-8.0211,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q24,Which rules limit admissibility of secondary evidence?,sample-doc-003,True,after_rank=8;top_after_score=-9.880,-9.8799,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001
+q25,When can restitution be claimed after rescission?,sample-doc-001,True,after_rank=8;top_after_score=-8.642,-8.6423,;;;;;;;sample-doc-001;sample-doc-002;sample-doc-003
+q26,What is the standard for negligence in professional services?,sample-doc-002,True,after_rank=9;top_after_score=-7.211,-7.2108,;;;;;;;sample-doc-001;sample-doc-002;sample-doc-003
+q27,How are electronic records treated under evidence law?,sample-doc-003,True,after_rank=8;top_after_score=-9.075,-9.0745,;;;;;;;sample-doc-003;sample-doc-001;sample-doc-002
+q28,What is the significance of privity of contract?,sample-doc-001,True,after_rank=1;top_after_score=-7.703,-7.7033,sample-doc-001;;;;;;;;sample-doc-002;sample-doc-003
+q29,When is a confession by accused admissible against co-accused?,sample-doc-002,True,after_rank=8;top_after_score=-6.448,-6.4483,;;;;;;;sample-doc-002;sample-doc-003;sample-doc-001
+q30,What safeguards protect accused during police interrogation?,sample-doc-002,True,after_rank=9;top_after_score=-5.480,-5.4796,;;;;;;;sample-doc-003;sample-doc-002;sample-doc-001

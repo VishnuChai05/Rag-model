@@ -1,0 +1,238 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAG Legal Assistant — Chat</title>
+  <!-- Use system fonts only for offline operation -->
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#ffffff; --accent:#296bff; --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+    }
+    html,body{height:100%;margin:0;font-family: system-ui,Segoe UI,Roboto,Helvetica,Arial; background: linear-gradient(180deg,#f7fbff 0%, #f4f7fb 100%);} 
+    .app{max-width:980px;margin:28px auto;background:var(--card);box-shadow:0 8px 30px rgba(45,55,80,0.08);border-radius:12px;overflow:hidden}
+    header{display:flex;align-items:center;gap:12px;padding:18px 22px;background:linear-gradient(90deg,var(--accent),#4aa3ff);color:white}
+    header .title{font-size:18px;font-weight:700}
+    header .subtitle{font-size:12px;opacity:0.95}
+    .layout{display:grid;grid-template-columns:1fr 340px;min-height:520px}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}}
+    .main{padding:18px}
+    #chat{height:60vh;border-radius:8px;padding:14px;background:linear-gradient(180deg, rgba(41,107,255,0.03), rgba(41,107,255,0.01));overflow:auto;border:1px solid rgba(41,107,255,0.06)}
+    .msg{display:flex;gap:10px;margin:12px 0}
+    .msg .avatar{width:36px;height:36px;border-radius:10px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .msg.user .avatar{background:linear-gradient(180deg,#ffd166,#ff7b7b);}
+    .msg.assistant .avatar{background:linear-gradient(180deg,#2f6bff,#4aa3ff);}
+    .bubble{padding:12px 14px;border-radius:10px;max-width:78%;box-shadow:0 4px 14px rgba(16,24,40,0.04)}
+    .msg.user .bubble{background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(0,0,0,0.04)}
+    .msg.assistant .bubble{background:var(--card);border:1px solid rgba(41,107,255,0.06)}
+    .meta{font-size:12px;color:var(--muted);margin-top:6px}
+    .controls{display:flex;gap:8px;padding:14px;background:var(--glass);align-items:center}
+    textarea{resize:none;border-radius:10px;padding:12px;border:1px solid rgba(16,24,40,0.06);width:100%;height:96px;font-family:system-ui}
+    button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    button.secondary{background:transparent;color:var(--accent);border:1px solid rgba(41,107,255,0.12)}
+    .sidebar{border-left:1px solid rgba(16,24,40,0.04);padding:18px;background:linear-gradient(180deg,#ffffff, #fbfdff)}
+    .card{background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .small{font-size:13px;color:var(--muted)}
+    .retrieved-card{border-left:4px solid rgba(41,107,255,0.12);padding:8px 10px;border-radius:6px;background:#fff;position:relative}
+    .recs{margin-top:10px}
+    .copy-btn{position:absolute;right:8px;top:8px;background:transparent;border:1px solid rgba(16,24,40,0.06);padding:6px;border-radius:6px;cursor:pointer}
+    .typing{display:inline-block;width:54px;height:14px}
+    .dot{display:inline-block;width:8px;height:8px;margin:0 2px;background:#ccc;border-radius:50%;animation:blink 1s infinite}
+    .dot:nth-child(2){animation-delay:0.15s}
+    .dot:nth-child(3){animation-delay:0.3s}
+    @keyframes blink{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+    .answer-actions{margin-top:8px;display:flex;gap:8px}
+    a.cite{color:var(--accent);text-decoration:none;font-weight:600;margin-left:4px}
+    a.cite:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <!-- Placeholder SVG logo -->
+      <div aria-hidden="true" style="width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06)">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#ffffff" opacity="0.06"/>
+          <path d="M12 34v-20h8l6 8 6-8h6v20H12z" fill="#fff" opacity="0.95"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">RAG Legal Assistant</div>
+        <div class="subtitle">Prototype — Indian law (not legal advice)</div>
+      </div>
+    </header>
+    <div class="layout">
+      <div class="main">
+        <div id="chat" aria-live="polite"></div>
+        <div class="controls">
+          <textarea id="query" placeholder="Ask a legal question about Indian law (e.g. 'What are essential elements of a valid contract?')" aria-label="Chat input"></textarea>
+          <div style="width:130px;display:flex;flex-direction:column;gap:8px">
+            <button id="ask">Ask</button>
+            <button id="clear" class="secondary">Clear</button>
+          </div>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">Session</div><button id="copy-session" class="copy-btn" title="Copy session info">Copy</button></div>
+          <div class="small">Local retrieval + generator. Use conservatively — not legal advice.</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700">Retrieved Passages</div>
+          <div class="small">Top passages used for the current answer will appear here.</div>
+          <div id="side-recs" class="recs"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+  const chat = document.getElementById('chat');
+  const queryEl = document.getElementById('query');
+  const askBtn = document.getElementById('ask');
+  const clearBtn = document.getElementById('clear');
+  const sideRecs = document.getElementById('side-recs');
+  const copySessionBtn = document.getElementById('copy-session');
+
+  function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function formatAnswer(text){
+    // Returns { html: formattedHtml, plain: plainText }
+    const plain = (text || '').trim();
+    if(!plain) return { html: '<i>No answer (check server)</i>', plain: '' };
+
+    // split into paragraphs by double-newline
+    const paras = plain.split(/\n\s*\n/);
+    const out = [];
+    for(const p of paras){
+      const lines = p.split(/\n/).map(l=>l.trim()).filter(l=>l.length>0);
+      // detect bullet list (lines starting with - or * )
+      if(lines.every(l=>/^[-*]\s+/.test(l))){
+        out.push('<ul>');
+        for(const l of lines){
+          out.push('<li>'+escapeHtml(l.replace(/^[-*]\s+/,''))+'</li>');
+        }
+        out.push('</ul>');
+        continue;
+      }
+      // detect numbered list (1. 2. )
+      if(lines.every(l=>/^\d+\.\s+/.test(l))){
+        out.push('<ol>');
+        for(const l of lines){
+          out.push('<li>'+escapeHtml(l.replace(/^\d+\.\s+/,''))+'</li>');
+        }
+        out.push('</ol>');
+        continue;
+      }
+      // single line heading heuristic (ends with ':' or is short)
+      if(lines.length===1 && /:$/.test(lines[0])){
+        out.push('<p><strong>'+escapeHtml(lines[0].replace(/:$/,''))+':</strong></p>');
+        continue;
+      }
+      // otherwise paragraph: join lines with <br>
+      out.push('<p>'+lines.map(escapeHtml).join('<br>')+'</p>');
+    }
+
+    // join HTML
+    let html = out.join('\n');
+
+    // convert bracket citations like [1] into clickable superscript links to side passages
+    // e.g. [1] -> <sup><a class="cite" href="#rec-1">[1]</a></sup>
+    html = html.replace(/\[(\d+)\]/g, function(_,n){ return '<sup><a class="cite" href="#rec-'+n+'">['+n+']</a></sup>'; });
+
+    // If answer contains only a single long paragraph, try a light sentence-splitting heuristic
+    // to produce a numbered list for readability.
+    const hasList = /<ol>|<ul>|<li>/.test(html);
+    if(!hasList){
+      const plainNoNew = plain.replace(/\s+/g,' ').trim();
+      if(plainNoNew.length > 220){
+        // naive sentence splitter: split on period, question mark, or semicolon followed by space and uppercase
+        const sentences = plainNoNew.split(/(?<=[\.\?;])\s+(?=[A-Z0-9\"'\(\[]) /).filter(s=>s.trim().length>20);
+        if(sentences.length >= 2){
+          const maxItems = Math.min(6, sentences.length);
+          const items = sentences.slice(0,maxItems).map(s=>'<li>'+escapeHtml(s.trim().replace(/[\.\?;]$/,''))+'</li>');
+          html = '<ol>' + items.join('\n') + '</ol>' + '<p style="font-style:italic;color:#6b7280;margin-top:8px">This is not legal advice.</p>';
+          return { html, plain: plain + '\n\nThis is not legal advice.' };
+        }
+      }
+    }
+
+    // append small disclaimer
+    html += '<p style="font-style:italic;color:#6b7280;margin-top:8px">This is not legal advice.</p>';
+
+    return { html, plain: plain + '\n\nThis is not legal advice.' };
+  }
+
+  function createAvatar(role){ const a = document.createElement('div'); a.className='avatar'; a.textContent = role === 'user' ? 'Y' : 'A'; return a }
+
+  function addMessage(role, textHtml){
+    const wrapper = document.createElement('div');
+    wrapper.className = 'msg ' + (role === 'user' ? 'user' : 'assistant');
+    const avatar = createAvatar(role);
+    const bubble = document.createElement('div'); bubble.className='bubble';
+    bubble.innerHTML = textHtml;
+    wrapper.appendChild(avatar); wrapper.appendChild(bubble);
+    chat.appendChild(wrapper);
+    chat.scrollTop = chat.scrollHeight;
+    return bubble;
+  }
+
+  function showTyping(){
+    const el = document.createElement('div'); el.className='msg assistant typing-wrapper';
+    el.innerHTML = `<div class="avatar">A</div><div class="bubble"><span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>`;
+    chat.appendChild(el); chat.scrollTop = chat.scrollHeight; return el;
+  }
+
+  function copyTextClipboard(text){
+    if(navigator.clipboard){ return navigator.clipboard.writeText(text); }
+    // fallback
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(); }catch(e){ document.body.removeChild(ta); return Promise.reject(e); }
+  }
+
+  function clearSideRecs(){ sideRecs.innerHTML=''; }
+  function renderSideRecs(retrieved){ clearSideRecs(); if(!retrieved) return; retrieved.forEach(r=>{
+    const d = document.createElement('div'); d.className='retrieved-card'; d.id = 'rec-'+(r.rank||'0');
+    const inner = document.createElement('div');
+    inner.innerHTML = `<div style="font-weight:600">[${r.rank}] ${escapeHtml(r.title||'')}</div><div style='font-size:13px;color:var(--muted)'>${escapeHtml(r.url||'')}</div><div style='margin-top:6px;font-size:13px'>${escapeHtml(r.text)}</div>`;
+    const copyBtn = document.createElement('button'); copyBtn.className='copy-btn'; copyBtn.title='Copy passage'; copyBtn.textContent='Copy';
+    copyBtn.onclick = ()=> copyTextClipboard(`${r.title || ''}\n${r.url || ''}\n\n${r.text || ''}`).then(()=>{ copyBtn.textContent='Copied'; setTimeout(()=>copyBtn.textContent='Copy',1200); });
+    d.appendChild(inner); d.appendChild(copyBtn); sideRecs.appendChild(d);
+  })}
+
+  async function ask(){
+    const q = queryEl.value.trim(); if(!q) return;
+    addMessage('user', escapeHtml(q));
+    queryEl.value='';
+    askBtn.disabled = true; askBtn.textContent='Asking…';
+    const typingEl = showTyping();
+    try{
+      const resp = await fetch('/api/query', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
+      const blob = await resp.json();
+      typingEl.remove();
+      askBtn.disabled = false; askBtn.textContent='Ask';
+      if(resp.ok){
+        const ans = blob.answer || '<i>No answer (check server)</i>';
+        const formatted = formatAnswer(ans);
+        const bubble = addMessage('assistant', formatted.html);
+        // add copy button for the last assistant bubble
+        const act = document.createElement('div'); act.className='answer-actions';
+        const copyBtn = document.createElement('button'); copyBtn.textContent='Copy answer'; copyBtn.onclick = ()=> copyTextClipboard(formatted.plain).then(()=>{ copyBtn.textContent='Copied'; setTimeout(()=>copyBtn.textContent='Copy answer',1200); });
+        act.appendChild(copyBtn);
+        bubble.appendChild(act);
+        renderSideRecs(blob.retrieved);
+        if(blob.gen_error){ addMessage('assistant', '<div style="color:#a00">Generation error: '+escapeHtml(blob.gen_error)+'</div>'); }
+      } else {
+        addMessage('assistant', '<div style="color:#a00">Server error: '+escapeHtml(blob.error||JSON.stringify(blob))+'</div>');
+      }
+    }catch(e){ typingEl.remove(); askBtn.disabled=false; askBtn.textContent='Ask'; addMessage('assistant', '<div style="color:#a00">Request failed: '+escapeHtml(e.message)+'</div>'); }
+  }
+
+  askBtn.addEventListener('click', ask);
+  clearBtn.addEventListener('click', ()=>{ chat.innerHTML=''; clearSideRecs(); });
+  queryEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); ask(); } });
+
+  if(copySessionBtn){ copySessionBtn.addEventListener('click', ()=> copyTextClipboard('RAG Legal Assistant — local session').then(()=>{ copySessionBtn.textContent='Copied'; setTimeout(()=>copySessionBtn.textContent='Copy',1200); })); }
+  </script>
+</body>
+</html>

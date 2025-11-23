@@ -1,0 +1,18 @@
+{
+  "id": "sample-doc-002",
+  "title": "Sample Supreme Court Judgment — Duty of Care (sample)",
+  "type": "judgment",
+  "jurisdiction": "Supreme Court of India",
+  "court_or_source": "Supreme Court",
+  "date": "2010-05-10",
+  "citation": "(2010) Sample SCC 123",
+  "judges_or_authors": ["Justice A", "Justice B"],
+  "language": "en",
+  "tags": ["tort", "duty of care"],
+  "source_url": "https://main.sci.gov.in/judgment/sample-2010-123",
+  "raw_path": "data/archive/sample_doc_case.html",
+  "checksum": "sample-checksum-002",
+  "extracted_text": "In this case the Supreme Court reiterated that a duty of care arises where the harm is a foreseeable consequence of the defendant's conduct and where there exists a proximate relationship between the parties. The court emphasized assessment of reasonable foreseeability and policy considerations.",
+  "processed_at": "2025-11-23T12:05:00Z",
+  "extraction_notes": "sample synthetic judgment summary"
+}

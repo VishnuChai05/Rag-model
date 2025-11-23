@@ -1,0 +1,18 @@
+{
+  "id": "sample-doc-001",
+  "title": "Indian Contract Act, 1872 — Section 73 (sample)",
+  "type": "statute",
+  "jurisdiction": "India",
+  "court_or_source": "India Code",
+  "date": "1872-09-18",
+  "citation": "Indian Contract Act, 1872 — s.73",
+  "judges_or_authors": [],
+  "language": "en",
+  "tags": ["contract"],
+  "source_url": "https://www.indiacode.nic.in/sample-section-73",
+  "raw_path": "data/archive/sample_doc_contract.pdf",
+  "checksum": "sample-checksum-001",
+  "extracted_text": "When a contract has been broken, the party who suffers by such breach is entitled to receive compensation from the party who breaches the contract for any loss or damage caused thereby which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach.",
+  "processed_at": "2025-11-23T12:00:00Z",
+  "extraction_notes": "sample synthetic text for prototype"
+}

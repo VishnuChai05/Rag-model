@@ -1,0 +1,13 @@
+# Local environment variables
+.env
+
+# Python virtualenv
+.venv/
+
+# Database and vector mapping (local dev)
+data/ingest.db
+data/faiss_map.json
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc

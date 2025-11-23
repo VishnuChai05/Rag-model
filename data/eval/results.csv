@@ -1,0 +1,31 @@
+id,query,gold_doc,rank,retrieved_docs
+q01,"What are the essential elements of a valid contract under the Indian Contract Act, 1872?",sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q02,Which section deals with damages for breach of contract?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q03,When is an agreement voidable for misrepresentation under Indian law?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q04,What is the test for duty of care in negligence (Indian context)?,sample-doc-002,1,sample-doc-002;sample-doc-001;sample-doc-003
+q05,What mens rea is required to establish culpability for murder?,sample-doc-002,1,sample-doc-002;sample-doc-003;sample-doc-001
+q06,What factors do courts consider for causation in tort claims?,sample-doc-002,1,sample-doc-002;sample-doc-001;sample-doc-003
+q07,Which provision governs admissibility of oral admissions?,sample-doc-003,2,sample-doc-002;sample-doc-003;sample-doc-001
+q08,How are hearsay statements treated under Indian Evidence Act?,sample-doc-003,3,sample-doc-002;sample-doc-001;sample-doc-003
+q09,What constitutes a valid offer and acceptance?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q10,When will a contract be considered void for illegality?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q11,What remedies does the law provide for anticipatory breach?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q12,What is the significance of foreseeability in establishing negligence?,sample-doc-002,1,sample-doc-002;sample-doc-001;sample-doc-003
+q13,Under what circumstances will a confession be excluded as involuntary?,sample-doc-002,1,sample-doc-002;sample-doc-003;sample-doc-001
+q14,How do courts assess proximate cause in tort cases?,sample-doc-002,1,sample-doc-002;sample-doc-001;sample-doc-003
+q15,What types of documentary evidence require authentication?,sample-doc-003,2,sample-doc-002;sample-doc-003;sample-doc-001
+q16,Which sections address competency of witnesses?,sample-doc-003,2,sample-doc-002;sample-doc-003;sample-doc-001
+q17,When is specific performance an appropriate remedy?,sample-doc-001,3,sample-doc-002;sample-doc-003;sample-doc-001
+q18,What is the approach to remoteness of damage under contract law?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q19,How is contributory negligence treated in India?,sample-doc-002,2,sample-doc-001;sample-doc-002;sample-doc-003
+q20,What limitations exist on expert witness testimony?,sample-doc-003,2,sample-doc-002;sample-doc-003;sample-doc-001
+q21,What is the doctrine of frustration of contract?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q22,How do courts evaluate damages for mental shock?,sample-doc-002,1,sample-doc-002;sample-doc-003;sample-doc-001
+q23,What role does corroboration play in criminal convictions?,sample-doc-002,2,sample-doc-003;sample-doc-002;sample-doc-001
+q24,Which rules limit admissibility of secondary evidence?,sample-doc-003,2,sample-doc-002;sample-doc-003;sample-doc-001
+q25,When can restitution be claimed after rescission?,sample-doc-001,1,sample-doc-001;sample-doc-003;sample-doc-002
+q26,What is the standard for negligence in professional services?,sample-doc-002,1,sample-doc-002;sample-doc-001;sample-doc-003
+q27,How are electronic records treated under evidence law?,sample-doc-003,2,sample-doc-002;sample-doc-003;sample-doc-001
+q28,What is the significance of privity of contract?,sample-doc-001,1,sample-doc-001;sample-doc-002;sample-doc-003
+q29,When is a confession by accused admissible against co-accused?,sample-doc-002,1,sample-doc-002;sample-doc-001;sample-doc-003
+q30,What safeguards protect accused during police interrogation?,sample-doc-002,1,sample-doc-002;sample-doc-003;sample-doc-001
